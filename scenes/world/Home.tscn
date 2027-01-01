@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scenes/world/HomeInterior.gd" id="1_home"]
-[ext_resource type="Script" path="res://data/PixelPlaceholder.gd" id="2_pixel"]
+[ext_resource type="Script" path="res://data/PixelArtFactory.gd" id="2_art"]
 [ext_resource type="Script" path="res://scenes/world/DoorPortal.gd" id="3_door"]
 [ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="4_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DialogueUI.tscn" id="5_dialogue"]
@@ -49,20 +49,17 @@ offset_right = 160.0
 offset_bottom = -30.0
 color = Color(0.92, 0.87, 0.79, 1)
 
-[node name="Window" type="ColorRect" parent="Background"]
-offset_left = -35.0
-offset_top = -72.0
-offset_right = 35.0
-offset_bottom = -42.0
-color = Color(0.68, 0.83, 0.91, 1)
+[node name="Window" type="Sprite2D" parent="Background"]
+position = Vector2(0, -57)
+script = ExtResource("2_art")
+art_type = 12
 
 [node name="LowTable" type="StaticBody2D" parent="."]
 position = Vector2(0, 10)
 
 [node name="TableSprite" type="Sprite2D" parent="LowTable"]
-script = ExtResource("2_pixel")
-pixel_size = Vector2i(48, 24)
-fill_color = Color(0.55, 0.39, 0.26, 1)
+script = ExtResource("2_art")
+art_type = 9
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LowTable"]
 position = Vector2(0, 3)
@@ -92,35 +89,30 @@ y_sort_enabled = true
 [node name="TeapotSprite" type="Sprite2D" parent="RoomDecor"]
 z_index = 1
 position = Vector2(-6, 4)
-script = ExtResource("2_pixel")
-pixel_size = Vector2i(10, 10)
-fill_color = Color(0.75, 0.38, 0.28, 1)
+script = ExtResource("2_art")
+art_type = 4
 
 [node name="BlanketSprite" type="Sprite2D" parent="RoomDecor"]
 z_index = -5
 position = Vector2(-95, 25)
-script = ExtResource("2_pixel")
-pixel_size = Vector2i(44, 32)
-fill_color = Color(0.84, 0.65, 0.45, 1)
+script = ExtResource("2_art")
+art_type = 6
 
 [node name="PlantSprite" type="Sprite2D" parent="RoomDecor"]
 position = Vector2(45, -36)
-script = ExtResource("2_pixel")
-pixel_size = Vector2i(12, 16)
-fill_color = Color(0.36, 0.58, 0.38, 1)
+script = ExtResource("2_art")
+art_type = 5
 
 [node name="BooksStackSprite" type="Sprite2D" parent="RoomDecor"]
 position = Vector2(105, 45)
-script = ExtResource("2_pixel")
-pixel_size = Vector2i(18, 14)
-fill_color = Color(0.35, 0.46, 0.62, 1)
+script = ExtResource("2_art")
+art_type = 7
 
 [node name="DaebeomVisitor" type="Sprite2D" parent="."]
 visible = false
 position = Vector2(36, 8)
-script = ExtResource("2_pixel")
-pixel_size = Vector2i(16, 26)
-fill_color = Color(0.33, 0.43, 0.52, 1)
+script = ExtResource("2_art")
+art_type = 2
 
 [node name="SpawnFromEmbankment" type="Marker2D" parent="."]
 position = Vector2(0, 62)

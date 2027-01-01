@@ -10,6 +10,7 @@ extends CharacterBody2D
 
 var touch_target: Vector2 = Vector2.ZERO
 var has_touch_target: bool = false
+var idle_timer: float = 0.0
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Кнопка созерцания
@@ -30,6 +31,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			has_touch_target = true
 
 func toggle_contemplation() -> void:
+	idle_timer = 0.0
 	GameState.is_contemplating = not GameState.is_contemplating
 	has_touch_target = false
 	
@@ -41,6 +43,12 @@ func toggle_contemplation() -> void:
 		sprite.play("idle")
 		tween.tween_property(camera, "zoom", normal_camera, 0.8)
 		GameState.save_game()
+		
+	# Когда садится:
+	$VisualPlaceholder.art_type = 1 # YEOREUM_SIT
+	# Когда встаёт:
+	$VisualPlaceholder.art_type = 0 # YEOREUM_IDLE
+
 
 func _physics_process(delta: float) -> void:
 	if GameState.is_contemplating:
@@ -64,11 +72,19 @@ func _physics_process(delta: float) -> void:
 			sprite.play("idle")
 	else:
 		velocity = Vector2.ZERO
-		sprite.play("idle")
+		var diag := get_tree().current_scene.find_child("DialogueUI", true, false)
+		var dialog_open: bool = diag != null and diag.get("panel") != null and diag.panel.visible
+		if not dialog_open:
+			idle_timer += delta
+			if idle_timer >= 3.0:
+				idle_timer = 0.0
+				toggle_contemplation()
+
 
 	move_and_slide()
 
 func _move_character(direction: Vector2, delta: float) -> void:
+	idle_timer = 0.0
 	# Если настроение падает ниже 0.3, героиня "застывает" и идёт медленнее
 	var mood_factor := lerpf(0.55, 1.0, GameState.mood)
 	velocity = direction * base_speed * mood_factor

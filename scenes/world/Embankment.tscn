@@ -1,7 +1,7 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scenes/world/WorldController.gd" id="1_world"]
-[ext_resource type="Script" path="res://data/PixelPlaceholder.gd" id="2_pixel"]
+[ext_resource type="Script" path="res://data/PixelArtFactory.gd" id="2_art"]
 [ext_resource type="Script" path="res://scenes/world/DoorPortal.gd" id="3_door"]
 [ext_resource type="Script" path="res://scenes/world/Interactable.gd" id="4_interact"]
 [ext_resource type="Script" path="res://scenes/world/CozyItemPickup.gd" id="5_pickup"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/ContemplationUI.tscn" id="8_contemplation"]
 [ext_resource type="Script" path="res://scenes/world/DaebeomNPC.gd" id="9_daebeom"]
 [ext_resource type="Script" path="res://scenes/world/RainLayer.gd" id="10_rain"]
+[ext_resource type="Script" path="res://scenes/world/SeaWaves.gd" id="11_waves"]
 
 [sub_resource type="GDScript" id="GDScript_tint"]
 script/source = "extends CanvasModulate
@@ -65,6 +66,9 @@ offset_top = -60.0
 offset_right = 360.0
 offset_bottom = 25.0
 color = Color(0.66, 0.51, 0.37, 1)
+
+[node name="SeaWaves" type="Node2D" parent="."]
+script = ExtResource("11_waves")
 
 [node name="WorldBounds" type="StaticBody2D" parent="."]
 
@@ -132,9 +136,8 @@ item_id = "empty_bench"
 text_content = "Тёплая от солнца деревянная скамейка у самой воды. Отсюда хорошо видно горизонт."
 
 [node name="BenchSprite" type="Sprite2D" parent="Bench"]
-script = ExtResource("2_pixel")
-pixel_size = Vector2i(42, 12)
-fill_color = Color(0.48, 0.34, 0.22, 1)
+script = ExtResource("2_art")
+art_type = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bench"]
 shape = SubResource("CircleShape2D_interact")
@@ -150,24 +153,66 @@ script = ExtResource("9_daebeom")
 scene_location = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Daebeom"]
-script = ExtResource("2_pixel")
-pixel_size = Vector2i(16, 26)
-fill_color = Color(0.33, 0.43, 0.52, 1)
+script = ExtResource("2_art")
+art_type = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Daebeom"]
 shape = SubResource("CircleShape2D_npc")
 
 [node name="TeapotPickup" type="Area2D" parent="." groups=["interactables"]]
-position = Vector2(-70, -25)
+position = Vector2(-115, -25)
 script = ExtResource("5_pickup")
 item_id = "teapot"
+item_title = "Глиняный чайник"
+description = "Тёплый пузатый чайник. Теперь вечерами можно заваривать чай с мятой."
 
 [node name="TeapotSprite" type="Sprite2D" parent="TeapotPickup"]
-script = ExtResource("2_pixel")
-pixel_size = Vector2i(12, 12)
-fill_color = Color(0.75, 0.38, 0.28, 1)
+script = ExtResource("2_art")
+art_type = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TeapotPickup"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="PlantPickup" type="Area2D" parent="." groups=["interactables"]]
+position = Vector2(-65, -28)
+script = ExtResource("5_pickup")
+item_id = "plant"
+item_title = "Комнатное растение"
+description = "Маленький росток в терракотовом горшке, который отлично встанет на подоконник."
+
+[node name="PlantSprite" type="Sprite2D" parent="PlantPickup"]
+script = ExtResource("2_art")
+art_type = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlantPickup"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="BlanketPickup" type="Area2D" parent="." groups=["interactables"]]
+position = Vector2(-15, -26)
+script = ExtResource("5_pickup")
+item_id = "blanket"
+item_title = "Вязаный плед"
+description = "Мягкий тёплый плед с бахромой. В дождливые вечера с ним станет намного уютнее."
+
+[node name="BlanketSprite" type="Sprite2D" parent="BlanketPickup"]
+script = ExtResource("2_art")
+art_type = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlanketPickup"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="BooksPickup" type="Area2D" parent="." groups=["interactables"]]
+position = Vector2(115, -25)
+script = ExtResource("5_pickup")
+item_id = "books_stack"
+item_title = "Стопка старых книг"
+description = "Несколько потёртых томов для чтения перед сном в углу комнаты."
+
+[node name="BooksSprite" type="Sprite2D" parent="BooksPickup"]
+script = ExtResource("2_art")
+art_type = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BooksPickup"]
 shape = SubResource("CircleShape2D_interact")
 
 [node name="RainLayer" type="Node2D" parent="."]
