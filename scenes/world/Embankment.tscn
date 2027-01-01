@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://scenes/world/DaebeomNPC.gd" id="9_daebeom"]
 [ext_resource type="Script" path="res://scenes/world/RainLayer.gd" id="10_rain"]
 [ext_resource type="Script" path="res://scenes/world/SeaWaves.gd" id="11_waves"]
+[ext_resource type="Script" path="res://scenes/world/MicroInteraction.gd" id="12_micro"]
 
 [sub_resource type="GDScript" id="GDScript_tint"]
 script/source = "extends CanvasModulate
@@ -98,12 +99,10 @@ script = ExtResource("3_door")
 target_scene = "res://scenes/world/Home.tscn"
 target_spawn_name = "SpawnFromEmbankment"
 
-[node name="HouseFacade" type="ColorRect" parent="HomeDoor"]
-offset_left = -24.0
-offset_top = -24.0
-offset_right = 24.0
-offset_bottom = 6.0
-color = Color(0.88, 0.81, 0.71, 1)
+[node name="HouseFacade" type="Sprite2D" parent="HomeDoor"]
+position = Vector2(0, -14)
+script = ExtResource("2_art")
+art_type = 15
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HomeDoor"]
 shape = SubResource("RectangleShape2D_door")
@@ -118,12 +117,10 @@ script = ExtResource("3_door")
 target_scene = "res://scenes/world/Library.tscn"
 target_spawn_name = "SpawnFromEmbankment"
 
-[node name="LibraryFacade" type="ColorRect" parent="LibraryDoor"]
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 32.0
-offset_bottom = 6.0
-color = Color(0.54, 0.42, 0.34, 1)
+[node name="LibraryFacade" type="Sprite2D" parent="LibraryDoor"]
+position = Vector2(0, -17)
+script = ExtResource("2_art")
+art_type = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LibraryDoor"]
 shape = SubResource("RectangleShape2D_door")
@@ -213,6 +210,29 @@ script = ExtResource("2_art")
 art_type = 7
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BooksPickup"]
+shape = SubResource("CircleShape2D_interact")
+[node name="FishermanPak" type="Area2D" parent="." groups=["interactables"]]
+position = Vector2(285, 10)
+script = ExtResource("12_micro")
+micro_type = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="FishermanPak"]
+script = ExtResource("2_art")
+art_type = 13
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FishermanPak"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="KidsBicycle" type="Area2D" parent="." groups=["interactables"]]
+position = Vector2(-240, -14)
+script = ExtResource("12_micro")
+micro_type = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="KidsBicycle"]
+script = ExtResource("2_art")
+art_type = 14
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KidsBicycle"]
 shape = SubResource("CircleShape2D_interact")
 
 [node name="RainLayer" type="Node2D" parent="."]

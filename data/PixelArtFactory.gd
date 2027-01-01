@@ -14,8 +14,13 @@ enum ArtType {
 	LOW_TABLE,
 	COUNTER_DESK,
 	BLUE_DOOR,
-	WINDOW_FRAME
+	WINDOW_FRAME,
+	FISHERMAN_PAK,
+	KIDS_BIKE,
+	HOUSE_FACADE,
+	LIBRARY_FACADE
 }
+
 
 @export var art_type: ArtType = ArtType.YEOREUM_IDLE:
 	set(value):
@@ -59,6 +64,14 @@ func _rebuild() -> void:
 			texture = _draw_blue_door()
 		ArtType.WINDOW_FRAME:
 			texture = _draw_window()
+		ArtType.FISHERMAN_PAK:
+			texture = _draw_fisherman_pak()
+		ArtType.KIDS_BIKE:
+			texture = _draw_kids_bike()
+		ArtType.HOUSE_FACADE:
+			texture = _draw_house_facade()
+		ArtType.LIBRARY_FACADE:
+			texture = _draw_library_facade()
 
 # --- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ РИСОВАНИЯ ПО ПИКСЕЛЯМ ---
 func _new_img(w: int, h: int) -> Image:
@@ -307,4 +320,157 @@ func _draw_window() -> ImageTexture:
 	_rect(img, 36, 4, 28, 10, sky_hi)
 	_rect(img, 34, 0, 2, 30, frame) # Центральная рама
 	_rect(img, 0, 14, 70, 2, frame) # Горизонтальная перекладина
+	return ImageTexture.create_from_image(img)
+
+# --- 12. РЫБАК ПАК В ПАНАМЕ С УДОЧКОЙ ---
+func _draw_fisherman_pak() -> ImageTexture:
+	var img := _new_img(26, 26)
+	var hat := Color("#b89f7d")
+	var skin := Color("#d9ab8c")
+	var vest := Color("#556b56")
+	var shirt := Color("#d8d3c8")
+	var pants := Color("#3d444d")
+	var rod := Color("#4a3525")
+
+	_shadow(img, 8, 24, 6)
+	# Панама и лицо
+	_rect(img, 3, 2, 10, 2, hat)
+	_rect(img, 5, 1, 6, 2, hat.lightened(0.1))
+	_rect(img, 5, 4, 6, 5, skin)
+	img.set_pixel(9, 6, Color("#261e1b")) # Смотрит на воду
+
+	# Жилет рыбака и рубашка
+	_rect(img, 4, 9, 8, 9, vest)
+	_rect(img, 7, 9, 2, 8, shirt)
+	_rect(img, 5, 18, 2, 6, pants)
+	_rect(img, 9, 18, 2, 6, pants)
+
+	# Длинная бамбуковая удочка, уходящая вправо над водой
+	for i in range(14):
+		img.set_pixel(11 + i, maxi(1, 13 - i), rod)
+	# Леска уходит вниз
+	for y in range(2, 22):
+		img.set_pixel(24, y, Color(0.9, 0.92, 0.95, 0.55))
+
+	return ImageTexture.create_from_image(img)
+
+# --- 13. РЕБЁНОК НА ВЕЛОСИПЕДЕ ---
+func _draw_kids_bike() -> ImageTexture:
+	var img := _new_img(24, 22)
+	var wheel := Color("#2c3036")
+	var frame := Color("#c95b4b")
+	var cap := Color("#e0a952")
+	var skin := Color("#f0c8ad")
+	var jacket := Color("#5c85a6")
+
+	_shadow(img, 12, 20, 10)
+	# Два колеса
+	_rect(img, 3, 15, 5, 5, wheel)
+	_rect(img, 4, 16, 3, 3, Color("#7c858e"))
+	_rect(img, 16, 15, 5, 5, wheel)
+	_rect(img, 17, 16, 3, 3, Color("#7c858e"))
+	# Красная рама и руль
+	_rect(img, 6, 15, 11, 2, frame)
+	_rect(img, 15, 11, 2, 5, frame)
+	_rect(img, 14, 10, 4, 1, wheel)
+
+	# Ребёнок в жёлтой кепке
+	_rect(img, 9, 3, 5, 2, cap)
+	_rect(img, 12, 4, 3, 1, cap) # Козырёк
+	_rect(img, 9, 5, 5, 4, skin)
+	_rect(img, 8, 9, 6, 6, jacket)
+	_rect(img, 12, 10, 3, 2, jacket.lightened(0.15)) # Рука на руле
+
+	return ImageTexture.create_from_image(img)
+
+# --- 14. ФАСАД ДОМИКА ЛИ ЁРЫМ (Терракотовая крыша, тёплое окно, деревянная дверь) ---
+func _draw_house_facade() -> ImageTexture:
+	var img := _new_img(52, 42)
+	var roof := Color("#b55c43")
+	var roof_dark := Color("#8a412d")
+	var wall := Color("#e8dcc8")
+	var wall_sh := Color("#cfc0a8")
+	var wood := Color("#6b4830")
+	var glass := Color("#9ec8de")
+
+	_shadow(img, 26, 40, 24)
+
+	# Треугольная черепичная крыша
+	for row in range(14):
+		var half_w := 6 + row * 2
+		var x0 := 26 - half_w
+		var col := roof_dark if (row % 3 == 2) else roof
+		_rect(img, x0, 2 + row, half_w * 2, 1, col)
+	_rect(img, 2, 15, 48, 2, roof_dark) # Карниз
+
+	# Стены домика
+	_rect(img, 5, 17, 42, 23, wall)
+	_rect(img, 5, 17, 42, 2, wall_sh) # Тень под крышей
+	_rect(img, 5, 38, 42, 2, Color("#8c7c6a")) # Фундамент
+
+	# Дверь справа
+	_rect(img, 30, 23, 10, 17, wood)
+	_rect(img, 31, 24, 8, 15, wood.lightened(0.1))
+	img.set_pixel(38, 31, Color("#e3c16f")) # Ручка
+
+	# Окно слева с крестовиной
+	_rect(img, 11, 23, 12, 10, wood)
+	_rect(img, 12, 24, 10, 8, glass)
+	_rect(img, 16, 24, 2, 8, wood)
+	_rect(img, 12, 27, 10, 2, wood)
+
+	return ImageTexture.create_from_image(img)
+
+# --- 15. ФАСАД БИБЛИОТЕКИ АНГОКА (Синяя крыша, широкие окна, вывеска с книгой) ---
+func _draw_library_facade() -> ImageTexture:
+	var img := _new_img(68, 48)
+	var roof := Color("#46607a")
+	var roof_dark := Color("#314559")
+	var wall := Color("#d9cbb6")
+	var trim := Color("#78553a")
+	var door := Color("#4f3524")
+	var glass := Color("#a8d2e6")
+
+	_shadow(img, 34, 46, 32)
+
+	# Широкая двускатная крыша с плоским коньком
+	for row in range(14):
+		var half_w := 16 + row
+		var x0 := 34 - half_w
+		var col := roof_dark if (row % 3 == 2) else roof
+		_rect(img, x0, 2 + row, half_w * 2, 1, col)
+	_rect(img, 2, 15, 64, 2, roof_dark)
+
+	# Стены
+	_rect(img, 5, 17, 58, 29, wall)
+	_rect(img, 5, 17, 58, 2, wall.darkened(0.12))
+	_rect(img, 5, 44, 58, 2, Color("#7d6e5d"))
+
+	# Двойная входная дверь по центру
+	_rect(img, 27, 27, 14, 19, trim)
+	_rect(img, 28, 28, 5, 17, door)
+	_rect(img, 35, 28, 5, 17, door)
+	img.set_pixel(32, 36, Color("#e3c16f"))
+	img.set_pixel(35, 36, Color("#e3c16f"))
+
+	# Табличка над входом с символом раскрытой книги
+	_rect(img, 24, 19, 20, 6, trim)
+	_rect(img, 25, 20, 18, 4, Color("#f2eadc"))
+	_rect(img, 30, 21, 3, 2, Color("#46607a"))
+	_rect(img, 35, 21, 3, 2, Color("#46607a"))
+
+	# Левое окно библиотеки
+	var wx := 10
+	_rect(img, wx, 24, 12, 14, trim)
+	_rect(img, wx + 1, 25, 10, 12, glass)
+	_rect(img, wx + 5, 25, 2, 12, trim)
+	_rect(img, wx + 1, 30, 10, 2, trim)
+
+	# Правое окно библиотеки
+	wx = 46
+	_rect(img, wx, 24, 12, 14, trim)
+	_rect(img, wx + 1, 25, 10, 12, glass)
+	_rect(img, wx + 5, 25, 2, 12, trim)
+	_rect(img, wx + 1, 30, 10, 2, trim)
+
 	return ImageTexture.create_from_image(img)
