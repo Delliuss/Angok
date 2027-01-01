@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://c16s0a2keh235"]
 
-[ext_resource type="Script" path="res://scenes/ui/DialogueUI.gd" id="1_diag"]
+[ext_resource type="Script" uid="uid://dmi648uht6xtb" path="res://scenes/ui/DialogueUI.gd" id="1_diag"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_paper"]
 content_margin_left = 10.0
@@ -18,11 +18,11 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="DialogueUI" type="CanvasLayer"]
+[node name="DialogueUI" type="CanvasLayer" unique_id=1560565651]
 layer = 20
 script = ExtResource("1_diag")
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=1266368620]
 visible = false
 anchors_preset = 12
 anchor_top = 1.0
@@ -34,26 +34,24 @@ offset_right = -12.0
 offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_paper")
 
-[node name="VBox" type="VBoxContainer" parent="Panel"]
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1236675768]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="SpeakerLabel" type="Label" parent="Panel/VBox"]
+[node name="SpeakerLabel" type="Label" parent="Panel/VBox" unique_id=807661685]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.89, 0.72, 0.54, 1)
 theme_override_font_sizes/font_size = 9
-text = ""
 
-[node name="TextLabel" type="RichTextLabel" parent="Panel/VBox"]
+[node name="TextLabel" type="RichTextLabel" parent="Panel/VBox" unique_id=1263448114]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.96, 0.93, 0.89, 1)
-theme_override_font_sizes/font_size = 9
-text = ""
 fit_content = true
 scroll_active = false
 
-[node name="ChoicesBox" type="VBoxContainer" parent="Panel/VBox"]
+[node name="ChoicesBox" type="VBoxContainer" parent="Panel/VBox" unique_id=664857297]
 layout_mode = 2
 theme_override_constants/separation = 3
