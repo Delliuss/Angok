@@ -80,6 +80,10 @@ func _move_character(direction: Vector2, delta: float) -> void:
 	sprite.play("walk")
 
 func _try_interact() -> void:
+	var diag := get_tree().current_scene.find_child("DialogueUI", true, false)
+	if diag and diag.get("panel") and diag.panel.visible:
+		return
+
 	var areas := interaction_area.get_overlapping_areas()
 	for area in areas:
 		if area.has_method("interact"):
