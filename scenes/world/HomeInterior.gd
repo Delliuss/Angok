@@ -16,6 +16,7 @@ var evening_ritual_played_today: bool = false
 func _ready() -> void:
 	_refresh_room()
 	_check_evening_ritual()
+	AudioManager.set_location_ambience(true, false)
 
 func _refresh_room() -> void:
 	for item_id in item_nodes:

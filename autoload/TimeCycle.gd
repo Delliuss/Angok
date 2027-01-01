@@ -35,6 +35,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Горячая клавиша R для быстрого теста дождя при разработке
 	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		is_raining = not is_raining
+	if event is InputEventKey and event.pressed and event.keycode == KEY_T:
+		time_normalized = fmod(time_normalized + 0.25, 1.0)
+		_update_period()
 
 func _process_weather(delta: float) -> void:
 	weather_timer += delta

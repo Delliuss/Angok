@@ -6,7 +6,8 @@ func _ready() -> void:
 	var is_lib := name == "Library"
 	AudioManager.set_location_ambience(is_lib, is_lib)
 	for node in get_tree().get_nodes_in_group("interactables"):
-		node.interacted.connect(_on_object_interacted)
+		if node.has_signal("interacted"):
+			node.interacted.connect(_on_object_interacted)
 
 func _on_object_interacted(type: int, id: String, content: String) -> void:
 	match type:

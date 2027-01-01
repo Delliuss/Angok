@@ -7,7 +7,7 @@ content_margin_left = 10.0
 content_margin_top = 8.0
 content_margin_right = 10.0
 content_margin_bottom = 8.0
-bg_color = Color(0.18, 0.15, 0.13, 0.92)
+bg_color = Color(0.18, 0.15, 0.13, 0.94)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -28,10 +28,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -82.0
-offset_right = -16.0
-offset_bottom = -10.0
+offset_left = 12.0
+offset_top = -110.0
+offset_right = -12.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_paper")
@@ -43,16 +43,17 @@ theme_override_constants/separation = 4
 [node name="SpeakerLabel" type="Label" parent="Panel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.89, 0.72, 0.54, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = ""
 
 [node name="TextLabel" type="RichTextLabel" parent="Panel/VBox"]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.96, 0.93, 0.89, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
 text = ""
 fit_content = true
+scroll_active = false
 
-[node name="ChoicesBox" type="HBoxContainer" parent="Panel/VBox"]
+[node name="ChoicesBox" type="VBoxContainer" parent="Panel/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 3
