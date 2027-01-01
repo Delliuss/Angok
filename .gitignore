@@ -1,0 +1,21 @@
+# Временные файлы и кэш Godot 4
+.godot/
+
+# Сборки и экспорты (PC и Android)
+build/
+exports/
+*.apk
+*.aab
+*.exe
+*.app
+*.dmg
+*.zip
+
+# Файлы настроек Android-сборки, если генерируются автоматически
+android/
+
+# Системный мусор macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
